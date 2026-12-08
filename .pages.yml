@@ -1,0 +1,75 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: site
+    label: School Information
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - { name: tagline, label: School motto, type: string }
+      - { name: address, label: Address, type: text }
+      - { name: phone, label: Phone number, type: string }
+      - { name: email, label: Email address, type: string }
+      - { name: office_hours, label: Office hours, type: string }
+      - { name: formspree_id, label: Contact form ID (from formspree.io), type: string, description: "Leave empty to hide the contact form." }
+      - { name: mission, label: Mission statement, type: text }
+      - { name: vision, label: Vision statement, type: text }
+      - { name: history, label: School history, type: text }
+      - name: staff
+        label: Staff members
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: role, label: Role / subject, type: string }
+
+  - name: announcements
+    label: Announcements
+    type: file
+    path: data/announcements.json
+    format: json
+    fields:
+      - name: items
+        label: Announcements (newest first)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: date, label: Date (optional), type: string }
+          - { name: text, label: Details, type: text }
+
+  - name: calendar
+    label: Calendar
+    type: file
+    path: data/calendar.json
+    format: json
+    fields:
+      - { name: year, label: Year, type: string }
+      - { name: intro, label: Introduction text, type: text }
+      - name: terms
+        label: School terms
+        type: object
+        list: true
+        fields:
+          - { name: term, label: Term, type: string }
+          - { name: opens, label: Opens, type: text }
+          - { name: closes, label: Closes, type: text }
+      - { name: terms_note, label: Note under terms, type: string }
+      - name: holidays
+        label: Public and school holidays
+        type: object
+        list: true
+        fields:
+          - { name: date, label: Date, type: string }
+          - { name: occasion, label: Occasion, type: string }
+      - name: events
+        label: School events (tests, sports, etc.)
+        type: object
+        list: true
+        fields:
+          - { name: date, label: Date, type: string }
+          - { name: title, label: Event, type: string }
+          - { name: description, label: Details, type: text }
